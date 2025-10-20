@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Detalle del Producto{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <h1>Detalle del Producto</h1>
+
+        {% if producto %}
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">{{ producto.nombre }}</h5>
+                <p class="card-text"><strong>ID:</strong> {{ producto.id }}</p>
+                <p class="card-text"><strong>Precio:</strong> ${{ "%.2f"|format(producto.precio) }}</p>
+                <p class="card-text"><strong>Descripción:</strong> {{ producto.descripcion }}</p>
+            </div>
+            <div class="card-footer">
+                <a href="{{ url_for('producto.editar', id=producto.id) }}" class="btn btn-warning">Editar</a>
+                <form method="POST" action="{{ url_for('producto.borrar', id=producto.id) }}" style="display: inline;">
+                    <button type="submit" class="btn btn-danger" onclick="return confirm('¿Estás seguro de borrar este producto?')">Borrar</button>
+                </form>
+                <a href="{{ url_for('producto.index') }}" class="btn btn-secondary">Volver</a>
+            </div>
+        </div>
+        {% else %}
+        <div class="alert alert-danger">
+            Producto no encontrado.
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

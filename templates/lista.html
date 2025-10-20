@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Lista de Productos{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1>Lista de Productos</h1>
+        <a href="{{ url_for('producto.crear') }}" class="btn btn-primary mb-3">Crear Nuevo Producto</a>
+
+        {% if productos %}
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Precio</th>
+                        <th>Descripción</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for producto in productos %}
+                    <tr>
+                        <td>{{ producto.id }}</td>
+                        <td>{{ producto.nombre }}</td>
+                        <td>${{ "%.2f"|format(producto.precio) }}</td>
+                        <td>{{ producto.descripcion }}</td>
+                        <td>
+                            <a href="{{ url_for('producto.detalle', id=producto.id) }}" class="btn btn-sm btn-info">Ver</a>
+                            <a href="{{ url_for('producto.editar', id=producto.id) }}" class="btn btn-sm btn-warning">Editar</a>
+                            <form method="POST" action="{{ url_for('producto.borrar', id=producto.id) }}" style="display: inline;">
+                                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('¿Estás seguro de borrar este producto?')">Borrar</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="alert alert-info">
+            No hay productos registrados.
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
